@@ -138,15 +138,23 @@ cards.forEach((card) => {
   });
 });
 
-/* Optional: gentle mouse influence on plane (subtle, additive feel) */
-const headerImage = document.querySelector(".header__image img");
-if (headerImage) {
-  let mouseX = 0, mouseY = 0;
-  window.addEventListener("mousemove", (e) => {
-    mouseX = (e.clientX - window.innerWidth / 2) / 80;
-    mouseY = (e.clientY - window.innerHeight / 2) / 80;
+/* Newsletter form feedback (prevents full page reload) */
+const newsletterForm = document.getElementById("newsletter-form");
+if (newsletterForm) {
+  newsletterForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const input = newsletterForm.querySelector('input[type="email"]');
+    if (!input || !input.value.trim()) return;
+    const btn = newsletterForm.querySelector("button");
+    const original = btn.textContent;
+    btn.textContent = "Subscribed!";
+    btn.disabled = true;
+    input.value = "";
+    setTimeout(() => {
+      btn.textContent = original;
+      btn.disabled = false;
+    }, 3000);
   });
-  // The CSS animation handles the main float; we leave transform free for it
 }
 
 /* Nav shadow on scroll */
